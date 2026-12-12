@@ -243,8 +243,8 @@ importers:
         specifier: ^6.1.1
         version: 6.1.1(supports-color@8.1.1)
       lucide-react:
-        specifier: ^1.89.0
-        version: 1.89.0(@types/react@19.3.3)(react@19.3.1)
+        specifier: ^1.90.0
+        version: 1.90.0(@types/react@19.3.3)(react@19.3.1)
       moment:
         specifier: ^2.31.0
         version: 2.31.0
@@ -276,8 +276,8 @@ importers:
         specifier: ^3.7.3
         version: 3.7.3
       tldts:
-        specifier: ^7.6.6
-        version: 7.6.6
+        specifier: ^7.6.7
+        version: 7.6.7
       vaul:
         specifier: ^1.1.2
         version: 1.1.2(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -2019,8 +2019,8 @@ packages:
   '@xtuc/long@4.2.2':
     resolution: {integrity: sha512-NuHqBY1PB/D8xU6s/thBgOAiAP7HOYDQ32+BFZILJ8ivkUkAHQnWfn6WhL79Owj1qmUnoN/YPhktdIoucipkAQ==}
 
-  acorn@8.19.0:
-    resolution: {integrity: sha512-oJlA3XiRm7Cyk6qFD2Jn8ak9B7jSy0qy00ADO3+8dpT0LSjFihQYv4C02LFCSYJV3Q37xYwwRy5m+IpIiUzqWw==}
+  acorn@8.19.2:
+    resolution: {integrity: sha512-UlXz1bm+5jr58+6wbIbp2doUeFW8j+aQzLQjdP5o3jymYJ4GzQcYgqEKrMXG+4GSaQ3UB6pF6TmtxQwLmLq6gA==}
     engines: {node: '>=0.4.0'}
     hasBin: true
 
@@ -2112,8 +2112,8 @@ packages:
   balanced-match@1.0.2:
     resolution: {integrity: sha512-3oSeUO0TMV67hN1AmbXsK4yaqU7tjiHlbxRDZOpH0KW9+CeX4bRAaX0Anxt0tx2MrpRpWwQaPwIlISEJhYU5Pw==}
 
-  baseline-browser-mapping@2.11.43:
-    resolution: {integrity: sha512-eIcauK+vxL4+QPckplIkzxBlJtVec3UlcoOQJIDr43rq+SmUTdfw/qzGx7MqjBYoE5VbwyZU4QYP7qlm9wI+9w==}
+  baseline-browser-mapping@2.11.44:
+    resolution: {integrity: sha512-PLpJYAY52EQ4M5wQLvf3P4xUN5YkMKgvSj4blxNwUphH7AqgHzXSscLg1xGVHJp0Q7bWAONvTQ8NjUo3R5ERIw==}
     engines: {node: '>=6.0.0'}
     hasBin: true
 
@@ -2284,8 +2284,8 @@ packages:
     engines: {node: '>=0.10.0'}
     hasBin: true
 
-  electron-to-chromium@1.5.505:
-    resolution: {integrity: sha512-kxiBs+FZMQyYMRjM1JMxwC374KRfarCiFnNSlCkFPEUqFOn2oDc8l3Nq2fEEkCuZ/L67GLJiPlVJkcGQcmnCEQ==}
+  electron-to-chromium@1.5.506:
+    resolution: {integrity: sha512-JhFskueBono6E/zOUXtRaCigBZ/jMcHXk5xhm3yIoQxTTSjmtff89uj8JbI7xUxRYuTJ5FhArUlfqF1MkD+wjw==}
 
   emojis-list@3.0.0:
     resolution: {integrity: sha512-/kyM18EfinwXZbno9FyUGeFh87KC8HRQBQGildHZbEuRyWFOmv1U10o9BBp8XVZDVNNuQKyIGIu5ZYAAXJ0V2Q==}
@@ -2826,8 +2826,8 @@ packages:
   lru-cache@5.1.1:
     resolution: {integrity: sha512-KpNARQA3Iwv+jTA0utUVVbrh+Jlrr1Fv0e56GGzAFOXN7dk/FviaDW8LHmK52DlcH4WP2n6gI8vN1aesBFgo9w==}
 
-  lucide-react@1.89.0:
-    resolution: {integrity: sha512-yBHSg1Axuap6ebaiCNd88ZRE8hEIGyRYiX/4WdXf4bTT5kx/OkDyoILBpB1HaNuA5YvrZXH3A42aeK85mAxV9A==}
+  lucide-react@1.90.0:
+    resolution: {integrity: sha512-XI8n7p0/a/mayznuOyYTGudRESzIJcjJfQkZw7/leue3gAjr7wQYcSNnrI1ZY05avg9c1mbyOm+JobTKmfq5nw==}
     peerDependencies:
       '@types/react': '*'
       react: ^16.5.1 || ^17.0.0 || ^18.0.0 || ^19.0.0
@@ -2994,8 +2994,8 @@ packages:
     engines: {node: ^22.12.0 || >=24}
     hasBin: true
 
-  node-releases@2.0.68:
-    resolution: {integrity: sha512-lZJDB8ekFEoJtlzAyNZnUXcMYT+bXeLvC4IwVJf4J1rCUfDlMPphEVPzj9b7ysEJqIglwP5qS92CXFqDCg5VxA==}
+  node-releases@2.0.69:
+    resolution: {integrity: sha512-d5F42lBs2joQkGNrIMVwWvM9wfSqvU/a3Lg+1GJMbNhflgOE6riYjwjkfCyNzNpvblWPeLIUn5Z78Rx6mAGXBg==}
     engines: {node: '>=18'}
 
   object-assign@4.1.1:
@@ -3480,11 +3480,11 @@ packages:
     resolution: {integrity: sha512-wXR/dYpcqKmfWpEdZjiKJOwCNFndD0DMnrW/cYjVGttEkBfVgcLFHoNrlj47mjOVic9yyNu65alsgF4NQyTa2g==}
     engines: {node: '>=12.0.0'}
 
-  tldts-core@7.6.6:
-    resolution: {integrity: sha512-WcgEuYSUY9eVtmGxUBFaKiTsjagUcZnyJJQMcP8db+s4jVItviIr6xScEoXHYrncORvePkWp+1r2jINTAJ/v4g==}
+  tldts-core@7.6.7:
+    resolution: {integrity: sha512-XKwBJNIoQbr1fSjG8c5XMlmRX4MEuSRSqKfwf/F7sfhRVAWR/azbpUdPJCnKo2c3T9bemDgCKPqAAH30Lr9k2A==}
 
-  tldts@7.6.6:
-    resolution: {integrity: sha512-adv1gIMp9hXM1LDU2qSVPNvU40sORbc3GFqxN8cyc/dIqEIyOyCrdUu/rTRtnajqbIJtOHcq7To5roZvMymKxw==}
+  tldts@7.6.7:
+    resolution: {integrity: sha512-NXpO45vQGNakb48p6aosE8msUBe6DxBZQd3bRObCe5EXCYwRRrQLWQ26/cwaQbvMHvh6dsZn/c2QEzeBjPDRhw==}
     hasBin: true
 
   to-regex-range@5.0.1:
@@ -3680,8 +3680,8 @@ packages:
   webpack-sources@1.4.3:
     resolution: {integrity: sha512-lgTS3Xhv1lCOKo7SA5TjKXMjpSM4sBjNV5+q2bqesbSPs5FjGmU6jjtBSkX9b4qW87vDIsCIlUPOEhbZrMdjeQ==}
 
-  webpack-sources@3.7.1:
-    resolution: {integrity: sha512-mcxs7A2LsEdwsNqQburqS4QHPR2Ca3NGplUakn6J5GPQvnVZ4oD4IM4FJcT3f8AVN2e2EsjuIVxKj4rorHvyuQ==}
+  webpack-sources@3.8.0:
+    resolution: {integrity: sha512-b4GEBcvmxmkU8v5be9hcdtEKgV7TvtToOhCR/RZN2yqA5M02lAH00v1f7JzUhhmgcsrXFQXOYIeyHzdhHzItvQ==}
     engines: {node: '>=10.13.0'}
 
   webpack@5.113.0:
@@ -5447,7 +5447,7 @@ snapshots:
 
   '@xtuc/long@4.2.2': {}
 
-  acorn@8.19.0: {}
+  acorn@8.19.2: {}
 
   ajv-formats@3.0.1(ajv@8.20.0):
     optionalDependencies:
@@ -5546,7 +5546,7 @@ snapshots:
 
   balanced-match@1.0.2: {}
 
-  baseline-browser-mapping@2.11.43: {}
+  baseline-browser-mapping@2.11.44: {}
 
   big.js@5.2.2: {}
 
@@ -5565,10 +5565,10 @@ snapshots:
 
   browserslist@4.29.6:
     dependencies:
-      baseline-browser-mapping: 2.11.43
+      baseline-browser-mapping: 2.11.44
       caniuse-lite: 1.0.30001832
-      electron-to-chromium: 1.5.505
-      node-releases: 2.0.68
+      electron-to-chromium: 1.5.506
+      node-releases: 2.0.69
       update-browserslist-db: 1.4.0(browserslist@4.29.6)
 
   buffer-from@1.1.2: {}
@@ -5705,7 +5705,7 @@ snapshots:
     dependencies:
       jake: 10.9.4
 
-  electron-to-chromium@1.5.505: {}
+  electron-to-chromium@1.5.506: {}
 
   emojis-list@3.0.0: {}
 
@@ -6283,7 +6283,7 @@ snapshots:
     dependencies:
       yallist: 3.1.1
 
-  lucide-react@1.89.0(@types/react@19.3.3)(react@19.3.1):
+  lucide-react@1.90.0(@types/react@19.3.3)(react@19.3.1):
     dependencies:
       react: 19.3.1
     optionalDependencies:
@@ -6389,7 +6389,7 @@ snapshots:
       '@next/env': 16.5.1
       '@next/safe-image-optimization': 0.0.5
       '@swc/helpers': 0.5.24
-      baseline-browser-mapping: 2.11.43
+      baseline-browser-mapping: 2.11.44
       caniuse-lite: 1.0.30001832
       postcss: 8.5.23
       react: 19.3.1
@@ -6422,7 +6422,7 @@ snapshots:
       ip-matching: 2.1.2
       node-cache: 5.1.2
 
-  node-releases@2.0.68: {}
+  node-releases@2.0.69: {}
 
   object-assign@4.1.1: {}
 
@@ -6902,7 +6902,7 @@ snapshots:
   terser@5.51.4:
     dependencies:
       '@jridgewell/source-map': 0.3.11
-      acorn: 8.19.0
+      acorn: 8.19.2
       commander: 2.20.3
       source-map-support: 0.5.21
 
@@ -6915,11 +6915,11 @@ snapshots:
       fdir: 6.5.0(picomatch@4.0.7)
       picomatch: 4.0.7
 
-  tldts-core@7.6.6: {}
+  tldts-core@7.6.7: {}
 
-  tldts@7.6.6:
+  tldts@7.6.7:
     dependencies:
-      tldts-core: 7.6.6
+      tldts-core: 7.6.7
 
   to-regex-range@5.0.1:
     dependencies:
@@ -7090,7 +7090,7 @@ snapshots:
       source-list-map: 2.0.1
       source-map: 0.6.1
 
-  webpack-sources@3.7.1: {}
+  webpack-sources@3.8.0: {}
 
   webpack@5.113.0(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.6(@types/node@26.6.12)):
     dependencies:
@@ -7109,7 +7109,7 @@ snapshots:
       schema-utils: 4.8.7(webpack@5.113.0(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.6(@types/node@26.6.12)))
       tapable: 2.3.6
       watchpack: 2.6.4
-      webpack-sources: 3.7.1
+      webpack-sources: 3.8.0
     transitivePeerDependencies:
       - '@minify-html/node'
       - '@napi-rs/image'
