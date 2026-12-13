@@ -1,4 +1,6 @@
-export { version as VERSION } from "../../package.json";
+import packageJson from "../../package.json";
+
+export const VERSION = packageJson.version;
 
 export const HISTORY_LIMIT: number = intEnv("NEXT_PUBLIC_HISTORY_LIMIT", -1);
 
