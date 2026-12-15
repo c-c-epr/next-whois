@@ -2,5 +2,10 @@ allowBuilds:
   sharp: true
 
 minimumReleaseAge: 1440
+minimumReleaseAgeExcludePrune: true
+trustPolicy: no-downgrade
+blockExoticSubdeps: true
+minimumReleaseAgeExclude: []
+trustPolicyExclude: []
 overrides:
   serialize-javascript@<=7.0.2: ^7.0.3
