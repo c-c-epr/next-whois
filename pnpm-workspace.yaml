@@ -10,6 +10,7 @@ overrides:
   serialize-javascript@<=7.0.2: ^7.0.3
 
 trustPolicy: no-downgrade
+trustPolicyIgnoreAfter: 10080 # 7 days
 trustPolicyExclude:
   - rollup@2.80.0
 
