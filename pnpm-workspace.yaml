@@ -14,3 +14,7 @@ trustPolicyExclude:
   - rollup@2.80.0
 
 blockExoticSubdeps: true
+
+audit:
+  ignore:
+    - GHSA-c6wh-w8c3-cv3g # glob/未直接使用
