@@ -6,6 +6,8 @@ minimumReleaseAgeExcludePrune: true
 trustPolicy: no-downgrade
 blockExoticSubdeps: true
 minimumReleaseAgeExclude: []
-trustPolicyExclude: []
+trustPolicyExclude:
+  - rollup@2.80.0
 overrides:
+  rollup@<2.80.0: ^2.80.0
   serialize-javascript@<=7.0.2: ^7.0.3
