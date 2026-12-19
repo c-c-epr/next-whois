@@ -13,6 +13,7 @@ trustPolicy: no-downgrade
 trustPolicyIgnoreAfter: 10080 # 7 days
 trustPolicyExclude:
   - rollup@2.80.0
+trustPolicyExcludePrune: true
 
 blockExoticSubdeps: true
 
