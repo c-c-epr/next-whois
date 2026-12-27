@@ -12,6 +12,10 @@ workflows:
         - 'docker/build-push-action@v7.4.0'
         - 'docker/login-action@v4.8.0'
         - 'docker/setup-buildx-action@v4.4.1'
+    '.github/workflows/update.yml':
+        - 'actions/checkout@v7.0.1'
+        - 'pnpm/setup@v2.1.0'
+        - 'pnpm/update@v0.1.1'
     '.github/workflows/verify-gh-lockfile.yaml':
         - 'actions/checkout@v7.0.1'
         - 'github/gh-actions-lock@verify/v0.5.1'
@@ -46,8 +50,18 @@ dependencies:
         commit: 'sha1-5fa07d19c267d19e29f4341f10fdf7f516375038'
         owner_id: 9919
         repo_id: 1217640442
+    'pnpm/setup@v2.1.0':
+        ref: 'v2.1.0'
+        commit: 'sha1-703c52620218391530e48b9e8870d5c0082e1b9b'
+        owner_id: 21320719
+        repo_id: 1235693694
     'pnpm/setup@v3.2.0':
         ref: 'v3.2.0'
         commit: 'sha1-731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1'
         owner_id: 21320719
         repo_id: 1235693694
+    'pnpm/update@v0.1.1':
+        ref: 'v0.1.1'
+        commit: 'sha1-5bd0720faaf9d3a74c4f8363b069a602a532ac4b'
+        owner_id: 21320719
+        repo_id: 1307514437
