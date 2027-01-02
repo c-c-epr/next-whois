@@ -43,11 +43,16 @@ export function listHistory(): HistoryItem[] {
 
     return parsed
       .filter(
-        (item: any) =>
+        (item: unknown): item is HistoryItem =>
           typeof item === "object" &&
+          item !== null &&
+          "query" in item &&
+          "timestamp" in item &&
+          "queryType" in item &&
           typeof item.query === "string" &&
           typeof item.timestamp === "number" &&
-          typeof item.queryType === "string",
+          typeof item.queryType === "string" &&
+          ["domain", "ipv4", "ipv6", "asn", "cidr"].includes(item.queryType),
       )
       .map((item: HistoryItem) => ({
         ...item,

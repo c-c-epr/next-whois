@@ -1,10 +1,8 @@
 "use client";
 
 import "@khmyznikov/pwa-install";
-import { useEffect } from "react";
 export default function PWAInstaller({ ...props }) {
   return (
-    // @ts-ignore
     <pwa-install id={`pwa-install`} {...props}></pwa-install>
   );
 }

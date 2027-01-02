@@ -105,7 +105,7 @@ function withTimeout<T>(promise: Promise<T>, ms: number): Promise<T> {
 
 interface WhoisRawResult {
   raw: string;
-  structured: Record<string, any>;
+  structured: Record<string, unknown>;
   server: string;
 }
 
@@ -126,8 +126,8 @@ async function getLookupWhois(domain: string): Promise<WhoisRawResult> {
     const ip = domain.replace(/\/\d{1,3}$/, "");
     const data = await whoisIp(ip, { timeout: LOOKUP_TIMEOUT });
     return {
-      raw: (data as any).__raw || "",
-      structured: data as any,
+      raw: ((data as Record<string, unknown>).__raw as string) || "",
+      structured: data as unknown as Record<string, unknown>,
       server: "ip-whois",
     };
   }
@@ -136,8 +136,8 @@ async function getLookupWhois(domain: string): Promise<WhoisRawResult> {
     const asNum = parseInt(domain.replace(/^AS/i, ""));
     const data = await whoisAsn(asNum, { timeout: LOOKUP_TIMEOUT });
     return {
-      raw: (data as any).__raw || "",
-      structured: data as any,
+      raw: ((data as Record<string, unknown>).__raw as string) || "",
+      structured: data as unknown as Record<string, unknown>,
       server: "asn-whois",
     };
   }
@@ -154,10 +154,11 @@ async function getLookupWhois(domain: string): Promise<WhoisRawResult> {
   if (servers.length === 0) throw new Error("No WHOIS server responded");
 
   const lastServer = servers[servers.length - 1];
-  const structured = (data as any)[lastServer] || {};
+  const whoisData = data as Record<string, Record<string, unknown> & { __raw?: string }>;
+  const structured = whoisData[lastServer] || {};
   const rawParts: string[] = [];
   for (const s of servers) {
-    const entry = (data as any)[s];
+    const entry = whoisData[s];
     if (entry?.__raw) {
       rawParts.push(entry.__raw);
     } else if (entry) {

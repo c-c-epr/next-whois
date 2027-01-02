@@ -158,7 +158,13 @@ export function SearchBox({
   const suggestionsRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    setHistory(listHistory().slice(0, 8));
+    let active = true;
+    queueMicrotask(() => {
+      if (active) setHistory(listHistory().slice(0, 8));
+    });
+    return () => {
+      active = false;
+    };
   }, []);
 
   useEffect(() => {

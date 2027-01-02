@@ -118,8 +118,8 @@ export function includeArgs(from: string, ...args: string[]): boolean {
   return args.some((arg) => from.toLowerCase().includes(arg.toLowerCase()));
 }
 
-export function toErrorMessage(e: any): string {
-  return e.message || "Unknown error";
+export function toErrorMessage(e: unknown): string {
+  return e instanceof Error ? e.message : "Unknown error";
 }
 
 export function extractDomain(url: string): string | null {

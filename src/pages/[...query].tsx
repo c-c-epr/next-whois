@@ -1165,14 +1165,14 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
         origin,
       },
     };
-  } catch (e: any) {
+  } catch (e: unknown) {
     return {
       props: {
         data: {
           time: 0,
           status: false,
           cached: false,
-          error: e?.message || "Lookup failed",
+          error: e instanceof Error ? e.message : "Lookup failed",
         } as WhoisResult,
         target,
         origin,
@@ -1202,9 +1202,12 @@ export default function LookupPage({
   useSearchHotkeys({});
 
   useEffect(() => {
-    setImgTheme(
-      document.documentElement.classList.contains("dark") ? "dark" : "light",
-    );
+    const frame = requestAnimationFrame(() => {
+      setImgTheme(
+        document.documentElement.classList.contains("dark") ? "dark" : "light",
+      );
+    });
+    return () => cancelAnimationFrame(frame);
   }, []);
 
   const current = getWindowHref();
@@ -1218,7 +1221,7 @@ export default function LookupPage({
 
   useEffect(() => {
     if (status) addHistory(target);
-  }, []);
+  }, [status, target]);
 
   const registrarIcon = result
     ? getRegistrarIcon(result.registrar, result.registrarURL)

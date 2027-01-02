@@ -27,22 +27,6 @@ export interface DomainPricing extends NazhumiRegistrar {
   externalLink: string;
 }
 
-const defaultDomainPricing: DomainPricing = {
-  registrar: "Unknown",
-  registrarname: "Unknown",
-  registrarweb: "Unknown",
-  new: -1,
-  renew: -1,
-  transfer: -1,
-  currency: "Unknown",
-  currencyname: "Unknown",
-  currencytype: "Unknown",
-  promocode: false,
-  updatedtime: "Unknown",
-  isPremium: false,
-  externalLink: "",
-};
-
 export async function getDomainPricing(
   domain: string,
   type: NazhumiOrder,

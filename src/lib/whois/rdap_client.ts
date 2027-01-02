@@ -4,13 +4,14 @@ import { extractDomain } from "@/lib/utils";
 import { applyParams } from "./common_parser";
 
 export interface RdapResponse {
+  errorCode?: number;
   handle?: string;
   ldhName?: string;
   unicodeName?: string;
   entities?: Array<{
     handle?: string;
     roles?: string[];
-    vcardArray?: any[];
+    vcardArray?: [string, unknown[]];
     publicIds?: Array<{
       type: string;
       identifier: string;
@@ -31,7 +32,7 @@ export interface RdapResponse {
       keyTag?: number;
       algorithm?: number;
       digest?: string;
-      digestType?: number;
+      digestType?: string;
     }>;
   };
   notices?: Array<{
@@ -65,7 +66,7 @@ function isASNumber(query: string): boolean {
   return /^AS\d+$/i.test(query) || /^\d+$/.test(query);
 }
 
-export async function lookupRdap(query: string): Promise<any> {
+export async function lookupRdap(query: string): Promise<RdapResponse> {
   const cleanQuery = query.trim().toLowerCase();
 
   if (isIPAddress(cleanQuery)) {
@@ -79,7 +80,7 @@ export async function lookupRdap(query: string): Promise<any> {
   }
 }
 
-function extractVcardField(vcardArray: any[], fieldName: string): string {
+function extractVcardField(vcardArray: unknown[], fieldName: string): string {
   if (!vcardArray || !Array.isArray(vcardArray)) return "Unknown";
 
   for (const entry of vcardArray) {
@@ -92,7 +93,7 @@ function extractVcardField(vcardArray: any[], fieldName: string): string {
   return "Unknown";
 }
 
-function parseRdapEntity(entities: any[]): {
+function parseRdapEntity(entities: NonNullable<RdapResponse["entities"]>): {
   registrar: string;
   registrarURL: string;
   ianaId: string;
@@ -103,7 +104,7 @@ function parseRdapEntity(entities: any[]): {
   registrantEmail: string;
 } {
   let registrar = "Unknown";
-  let registrarURL = "Unknown";
+  const registrarURL = "Unknown";
   let ianaId = "N/A";
   let registrantOrganization = "Unknown";
   let registrantCountry = "Unknown";
@@ -120,7 +121,7 @@ function parseRdapEntity(entities: any[]): {
 
       if (entity.publicIds) {
         const ianaEntry = entity.publicIds.find(
-          (pub: any) => pub.type === "IANA Registrar ID",
+          (pub) => pub.type === "IANA Registrar ID",
         );
         if (ianaEntry) {
           ianaId = ianaEntry.identifier;
@@ -157,7 +158,7 @@ function parseRdapEntity(entities: any[]): {
 }
 
 export async function convertRdapToWhoisResult(
-  rdapData: any,
+  rdapData: RdapResponse,
   originalQuery: string,
 ): Promise<WhoisAnalyzeResult> {
   const entities = rdapData.entities || [];
@@ -165,11 +166,11 @@ export async function convertRdapToWhoisResult(
 
   const events = rdapData.events || [];
   const creationEvent = events.find(
-    (e: any) => e.eventAction === "registration",
+    (e) => e.eventAction === "registration",
   );
-  const updateEvent = events.find((e: any) => e.eventAction === "last changed");
+  const updateEvent = events.find((e) => e.eventAction === "last changed");
   const expirationEvent = events.find(
-    (e: any) => e.eventAction === "expiration",
+    (e) => e.eventAction === "expiration",
   );
 
   const creationDate = creationEvent?.eventDate || "Unknown";
@@ -192,13 +193,13 @@ export async function convertRdapToWhoisResult(
         )
       : null;
 
-  const status: DomainStatusProps[] = (rdapData.status || []).map((s: any) => ({
+  const status: DomainStatusProps[] = (rdapData.status || []).map((s) => ({
     status: s,
     url: "https://icann.org/epp",
   }));
 
   const nameServers = (rdapData.nameservers || []).map(
-    (ns: any) => (ns.ldhName || ns.unicodeName || "Unknown").split(/\s+/)[0],
+    (ns) => (ns.ldhName || ns.unicodeName || "Unknown").split(/\s+/)[0],
   );
 
   const result = {

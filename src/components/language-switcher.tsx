@@ -24,6 +24,8 @@ export function LanguageSwitcher() {
   const { locale } = useTranslation();
 
   const switchLanguage = (newLocale: string) => {
+    // Cookie mutation is an external browser side effect triggered by user input.
+    // eslint-disable-next-line react-hooks/immutability
     document.cookie = `NEXT_LOCALE=${newLocale};path=/;max-age=${60 * 60 * 24 * 365}`;
     const { pathname, asPath, query } = router;
     router.push({ pathname, query }, asPath, { locale: newLocale });

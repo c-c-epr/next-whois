@@ -28,14 +28,6 @@ type DotNestedKeys<T> = (
 
 export type TranslationKey = DotNestedKeys<typeof en>;
 
-type NestedValue<T, K extends string> = K extends `${infer First}.${infer Rest}`
-  ? First extends keyof T
-    ? NestedValue<T[First], Rest>
-    : never
-  : K extends keyof T
-    ? T[K]
-    : never;
-
 type InterpolationValues = Record<string, string | number>;
 
 export function useTranslation() {
@@ -55,13 +47,13 @@ export function useTranslation() {
         | typeof ko,
       path: string[],
     ): string => {
-      return path.reduce((acc, key) => {
+      const value = path.reduce<unknown>((acc, key) => {
         if (acc && typeof acc === "object" && key in acc) {
-          const value = (acc as any)[key];
-          return value;
+          return (acc as Record<string, unknown>)[key];
         }
         return "";
-      }, obj as any) as string;
+      }, obj);
+      return typeof value === "string" ? value : "";
     };
 
     const path = key.split(".");

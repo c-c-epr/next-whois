@@ -1,8 +1,8 @@
 import { cn, toSearchURI } from "@/lib/utils";
 import Link from "next/link";
 import { RiDeleteBinLine, RiHistoryLine, RiGlobalLine } from "@remixicon/react";
-import React, { useEffect, useMemo, useCallback } from "react";
-import { detectQueryType, listHistory, removeHistory } from "@/lib/history";
+import React, { useMemo, useCallback } from "react";
+import { listHistory, removeHistory } from "@/lib/history";
 import { Badge } from "@/components/ui/badge";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { SearchBox } from "@/components/search_box";
@@ -94,12 +94,12 @@ function getDateGroupLabel(
 export default function HomePage() {
   const { t } = useTranslation();
   const [loading, setLoading] = React.useState(false);
-  const [mounted, setMounted] = React.useState(false);
+  const mounted = React.useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false,
+  );
   const [refreshTrigger, setRefreshTrigger] = React.useState(0);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
   useSearchHotkeys({});
 
   const handleSearch = useCallback((query: string) => {
@@ -109,7 +109,11 @@ export default function HomePage() {
 
   const allHistory = useMemo(() => {
     if (!mounted) return [];
-    return listHistory().sort((a, b) => b.timestamp - a.timestamp);
+    const history = listHistory();
+    if (refreshTrigger >= 0) {
+      return history.sort((a, b) => b.timestamp - a.timestamp);
+    }
+    return history;
   }, [mounted, refreshTrigger]);
 
   const groupedHistory = useMemo(() => {
@@ -131,7 +135,7 @@ export default function HomePage() {
     if (currentGroup.length > 0)
       groups.push({ label: currentLabel, items: currentGroup });
     return groups;
-  }, [allHistory]);
+  }, [allHistory, t]);
 
   const handleRemoveHistory = useCallback(
     (query: string) => {

@@ -3,8 +3,8 @@ import type { NextRequest } from "next/server";
 import { match } from "@formatjs/intl-localematcher";
 import Negotiator from "negotiator";
 
-let locales = ["en", "zh", "zh-tw", "de", "ru", "ja", "fr", "ko"];
-let defaultLocale = "en";
+const locales = ["en", "zh", "zh-tw", "de", "ru", "ja", "fr", "ko"];
+const defaultLocale = "en";
 
 function getLocale(request: NextRequest): string {
   const storedLocale = request.cookies.get("NEXT_LOCALE")?.value;
@@ -12,11 +12,11 @@ function getLocale(request: NextRequest): string {
     return storedLocale;
   }
 
-  let headers = {
+  const headers = {
     "accept-language": request.headers.get("accept-language") || defaultLocale,
   };
 
-  let languages = new Negotiator({ headers }).languages();
+  const languages = new Negotiator({ headers }).languages();
 
   // Map browser language codes to our locale codes
   const languageMap: { [key: string]: string } = {
@@ -40,7 +40,7 @@ function getLocale(request: NextRequest): string {
 
   try {
     return match(mappedLanguages, locales, defaultLocale);
-  } catch (error) {
+  } catch {
     return defaultLocale;
   }
 }

@@ -12,7 +12,9 @@ function analyzeDomainStatus(status: string): DomainStatusProps {
   const segments = status.split(" ");
   let url = segments.slice(1).join(" ");
 
-  url.startsWith("(") && url.endsWith(")") && (url = url.slice(1, -1));
+  if (url.startsWith("(") && url.endsWith(")")) {
+    url = url.slice(1, -1);
+  }
   return {
     status: segments[0],
     url,
@@ -25,7 +27,7 @@ function analyzeTime(time: string): string {
   try {
     const date = new Date(time.replace("<", "").replace(">", "").trim());
     return date.toISOString();
-  } catch (e) {
+  } catch {
     return time;
   }
 }
@@ -201,8 +203,9 @@ export async function analyzeWhois(data: string): Promise<WhoisAnalyzeResult> {
         result.registrantOrganization = value;
         break;
       case "descr":
-        result.registrantOrganization === "Unknown" &&
-          (result.registrantOrganization = value);
+        if (result.registrantOrganization === "Unknown") {
+          result.registrantOrganization = value;
+        }
         break;
       case "registrant state/province":
         result.registrantProvince = value;
@@ -240,8 +243,9 @@ export async function analyzeWhois(data: string): Promise<WhoisAnalyzeResult> {
         result.registrantEmail = value;
         break;
       case "e-mail":
-        result.registrantEmail === "Unknown" &&
-          (result.registrantEmail = value);
+        if (result.registrantEmail === "Unknown") {
+          result.registrantEmail = value;
+        }
         break;
       case "cidr":
         result.cidr = value;
@@ -327,7 +331,7 @@ export async function analyzeWhois(data: string): Promise<WhoisAnalyzeResult> {
     }
   }
 
-  let newStatus: DomainStatusProps[] = [];
+  const newStatus: DomainStatusProps[] = [];
   for (let i = 0; i < result.status.length; i++) {
     const status = result.status[i];
     if (newStatus.find((item) => item.status === status.status)) continue;
