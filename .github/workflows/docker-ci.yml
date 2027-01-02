@@ -25,7 +25,7 @@ env:
 
 jobs:
   ci:
-    uses: ./.github/workflows/ci.yaml
+    uses: ./.github/workflows/ci.yml
 
   build-amd64:
     name: Build image (linux/amd64)

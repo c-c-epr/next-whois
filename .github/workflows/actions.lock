@@ -3,11 +3,11 @@
 # Docs: https://gh.io/actions-lockfile
 version: 'v0.0.3'
 workflows:
-    '.github/workflows/ci.yaml':
+    '.github/workflows/ci.yml':
         - 'actions/cache@v6.1.0'
         - 'actions/checkout@v7.0.1'
         - 'pnpm/setup@v3.2.0'
-    '.github/workflows/docker-ci.yaml':
+    '.github/workflows/docker-ci.yml':
         - 'actions/checkout@v7.0.1'
         - 'docker/build-push-action@v7.4.0'
         - 'docker/login-action@v4.8.0'
@@ -16,7 +16,7 @@ workflows:
         - 'actions/checkout@v7.0.1'
         - 'pnpm/setup@v3.2.0'
         - 'pnpm/update@v0.1.1'
-    '.github/workflows/verify-gh-lockfile.yaml':
+    '.github/workflows/verify-gh-lockfile.yml':
         - 'actions/checkout@v7.0.1'
         - 'github/gh-actions-lock@verify/v0.5.1'
 dependencies:
